@@ -1,0 +1,85 @@
+@use "mixins" as *;
+
+.main-container div.gallery {
+    margin: 2em 4em;
+    padding: 2em 2em 2em 5em;
+    @include panel;
+    @include cornerBadge; // styles only — `content` is set per gallery id below
+    
+    // The badge only renders on galleries that give it a `content`.
+    // Add more ids here as new media types appear, e.g. &#video::before.
+    &#image::before {
+        content: "🖼️";
+    }
+    
+    @include portraitMobile {
+        padding: 1em 1em 1em 2em;
+    }
+    
+    @include landscapeMobile {
+        padding: 1em 1em 1em 3em;
+    }
+    
+    > .media-item {
+        display: flex;
+        flex-direction: row;
+        gap: 1em;
+        margin: 1em 0;
+        
+        @include portraitMobile {
+            flex-direction: column;
+            align-items: center;
+            
+            // Stack caption/description blocks under the thumbnail.
+            > *:not(a) {
+                display: flex;
+                flex-direction: column;
+                gap: 1em;
+            }
+        }
+        
+        @include landscapeMobile {
+            align-items: flex-start;
+        }
+        
+        > a {
+            display: block;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border-radius: 8px;
+            
+            > img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+        
+        > .media-information {
+            > span.caption {
+                font-size: 2em;
+                letter-spacing: -1px;
+                font-weight: 800;
+                
+                @include smallScreens {
+                    font-size: 1.3em;
+                }
+            }
+            
+            > div.description {
+                font-size: 0.8em;
+                
+                p { margin: 0.5em 0; }
+                
+                @include linkColours;
+                
+                @include smallScreens {
+                    font-size: 1em;
+                }
+            }
+        }
+    }
+}

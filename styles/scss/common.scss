@@ -1,0 +1,300 @@
+@use "theme" as *;
+@use "mixins" as *;
+
+$HEADING_SIZES: (
+    h1: 1.8em,
+    h2: 1.35em,
+    h3: 1.15em,
+    h4: 1em,
+    h5: 0.9em,
+    h6: 0.75em,
+);
+
+:root {
+    @include themeVariables($LIGHT_COLOURS);
+}
+
+body {
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+    font-size: 1.2em;
+    transition: $COLOUR_TRANSITION;
+    font-family: $FONT_STACK;
+    
+    &.dark-mode {
+        @include themeVariables($DARK_COLOURS);
+    }
+    
+    @include portraitMobile {
+        font-size: 0.98em;
+    }
+    
+    @include landscapeMobile {
+        font-size: 1em;
+    }
+}
+
+.small {
+    font-size: 0.75em;
+}
+
+.blurred {
+    filter: blur(5px);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.unblurred {
+    filter: none;
+}
+
+.main-container {
+    padding: 3em 4em;
+    
+    @include portraitMobile {
+        padding: 0.5em 1em;
+    }
+    
+    @include landscapeMobile {
+        padding: 0.5em 2em;
+    }
+    
+    div.intro {
+        margin-top: 2rem;
+        font-size: 8em;
+        font-weight: 900;
+        letter-spacing: -3pt;
+        line-height: 0.85em;
+        text-transform: uppercase;
+        overflow-wrap: break-word;
+        
+        @include portraitMobile {
+            font-size: 2.2em;
+            letter-spacing: -1pt;
+            line-height: 0.9em;
+        }
+        
+        @include landscapeMobile {
+            font-size: 3em;
+            letter-spacing: -1pt;
+            line-height: 0.9em;
+        }
+    }
+    
+    p {
+        margin: 0.5em 0;
+    }
+    
+    div.text {
+        margin: 2em;
+        
+        &.page-credits {
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+        
+        @include smallScreens {
+            margin: 1em;
+        }
+    }
+    
+    :is(h1, h2, h3, h4, h5, h6) {
+        margin: 0.25em 0;
+        font-weight: 800;
+        
+        > code {
+            font-weight: bold;
+            position: relative;
+            top: -3px;
+            
+            @include portraitMobile {
+                top: -1px;
+            }
+        }
+        
+        @include smallScreens {
+            font-weight: bold;
+        }
+    }
+    
+    @include smallScreens {
+        @each $tag, $size in $HEADING_SIZES {
+            #{$tag} {
+                font-size: $size;
+            }
+        }
+    }
+    
+    hr {
+        border: 3px solid var(--text-colour);
+        border-radius: 1em;
+        margin: 10px 0;
+    }
+    
+    code {
+        font-weight: normal;
+        color: $CODE_COLOUR;
+        background-color: $CODE_BG_COLOUR;
+        padding: 0 0.2em;
+        border: 3px solid $CODE_COLOUR;
+        border-radius: 0.5em;
+        
+        @include smallScreens {
+            font-weight: 500;
+            border: 1px solid; // currentColor == $CODE_COLOUR
+        }
+    }
+    
+    blockquote.md-compatible {
+        margin: 1em 0 0 0.5em;
+        padding-left: 1em;
+        border-left: 5px solid var(--link-colour);
+        border-radius: 5px;
+        
+        @include smallScreens {
+            margin: 1.5em 0 0 0.25em;
+            padding-left: 0.5em;
+            border-left-width: 3px;
+            border-radius: 3px;
+        }
+    }
+    
+    blockquote.pretty-quotation {
+        margin: 2em 8em;
+        padding: 2em 4em;
+        @include panel;
+        @include cornerBadge(
+            "❝",
+            $size: 3.5em, $padding: 0.3em 0.5em,
+            $mobileSize: 2.75em, $mobilePadding: 0.05em 0.17em,
+            $lineHeight: 1
+        );
+        
+        @include smallScreens {
+            padding: 1em;
+        }
+        
+        > div.quote {
+            margin-left: 4em;
+            
+            @include smallScreens {
+                margin-left: 2em;
+            }
+            
+            p {
+                margin: 0 0 1em;
+                font-weight: 300;
+                font-size: 1.15em;
+                font-style: italic;
+                
+                > strong {
+                    font-weight: 500; 
+                }
+                
+                @include smallScreens {
+                    margin-bottom: 0.5em;
+                    font-size: 1em;
+                }
+            }
+            
+            > cite {
+                font-weight: bold;
+                font-size: 0.85em;
+                
+                &::before {
+                    content: "— ";
+                }
+            }
+        }
+    }
+    
+    :is(ul, ol) {
+        margin: 0.75em 0;
+        padding-left: 1.5em;
+        
+        > :is(ul, ol) {
+            margin: 0;
+            padding-left: 1em;
+        }
+    }
+    
+    details {
+        display: block;
+        font-size: 0.8em;
+        margin: 1em 0;
+        border: 2px var(--text-colour) solid;
+        border-radius: 0.5em;
+        background-color: inherit !important;
+        
+        @include smallScreens {
+            font-size: 1em;
+            margin: 0.5em 0;
+        }
+        
+        > summary {
+            list-style: none;
+            text-align: center;
+            user-select: none;
+            font-weight: 1000;
+            padding: 1em;
+            
+            @include smallScreens {
+                padding: 0.25em;
+            }
+            
+            &::before {
+                content: "OPEN";
+                font-weight: bold;
+                padding: 0.2em 0.5em;
+                border: 2px solid var(--text-colour);
+                border-radius: 1em;
+                margin-right: 1em;
+                background-color: inherit !important;
+                color: var(--text-colour);
+                transition: $COLOUR_TRANSITION, border-color 0.25s ease;
+                
+                @include smallScreens {
+                    padding: 0 0.4em;
+                    margin-right: 0.5em;
+                }
+            }
+        }
+        
+        &[open] > summary::before {
+            content: "CLOSE";
+            color: var(--block-bg-colour);
+            background-color: var(--text-colour) !important;
+        }
+    }
+}
+
+button {
+    position: fixed;
+    top: 3rem;
+    right: 3rem;
+    z-index: 1000;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    background-color: var(--text-colour);
+    color: var(--bg-colour);
+    font-weight: bold;
+    font-family: $FONT_STACK;
+    border: 2px solid var(--bg-colour);
+    border-radius: 1rem;
+    transition: $COLOUR_TRANSITION, border-color 0.25s ease;
+    
+    &:hover {
+        border-color: var(--text-colour);
+        background-color: var(--bg-colour);
+        color: var(--text-colour);
+    }
+    
+    @include smallScreens {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.2rem 0.5rem;
+        font-weight: 800;
+    }
+}
+
+@include linkColours;

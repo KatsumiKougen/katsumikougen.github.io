@@ -1,0 +1,30 @@
+$LIGHT_COLOURS: (
+    "bg":               #ffffff,
+    "text":             #241f31,
+    "block-bg":         #d3bff2,
+    "link":             #741ce3,
+    "highlighted-link": #9f60ef,
+);
+
+$DARK_COLOURS: (
+    "bg":               #241f31,
+    "text":             #ffffff,
+    "block-bg":         #573688,
+    "link":             #d3bff2,
+    "highlighted-link": #9f60ef,
+);
+
+$CODE_COLOUR:       #8542dc;
+$CODE_BG_COLOUR:    #d2afff;
+$BADGE_TEXT_COLOUR: #160b48;
+$BADGE_BG_COLOUR:   #692deb;
+
+$FONT_STACK: "Be Vietnam Pro", sans-serif;
+
+$COLOUR_TRANSITION: background-color 0.25s ease, color 0.25s ease;
+
+@mixin themeVariables($colours) {
+    @each $name, $colour in $colours {
+        --#{$name}-colour: #{$colour};
+    }
+}

@@ -1,0 +1,81 @@
+@use "theme" as *;
+
+$PORTRAIT_MAX_WIDTH:  480px; // phones held upright
+$LANDSCAPE_MAX_WIDTH: 960px; // phones sideways / small tablets
+
+@mixin portraitMobile {
+    @media only screen and (max-width: $PORTRAIT_MAX_WIDTH) and (orientation: portrait) {
+        @content;
+    }
+}
+
+@mixin landscapeMobile {
+    @media only screen and (max-width: $LANDSCAPE_MAX_WIDTH) and (orientation: landscape) {
+        @content;
+    }
+}
+
+@mixin smallScreens {
+    @media only screen and (max-width: $PORTRAIT_MAX_WIDTH) and (orientation: portrait),
+    only screen and (max-width: $LANDSCAPE_MAX_WIDTH) and (orientation: landscape) {
+        @content;
+    }
+}
+
+// Shared components
+
+@mixin panel {
+    position: relative;
+    background-color: var(--block-bg-colour);
+    border-radius: 1em;
+    
+    @include smallScreens {
+        margin: 1em 0.4em;
+        border-radius: 0.75em;
+    }
+}
+
+@mixin cornerBadge($glyph: null, $size: 2em, $padding: 0.3em,
+                   $mobileSize: 1.6em, $mobilePadding: 0.25em, $lineHeight: null) {
+    &::before {
+        content: $glyph;
+        position: absolute;
+        top: -0.3em;
+        left: -0.3em;
+        font-size: $size;
+        line-height: $lineHeight;
+        color: $BADGE_TEXT_COLOUR;
+        user-select: none;
+        pointer-events: none;
+        background: $BADGE_BG_COLOUR;
+        border-radius: 8px;
+        padding: $padding;
+        
+        @include smallScreens {
+            top: -0.15em;
+            left: -0.15em;
+            font-size: $mobileSize;
+            padding: $mobilePadding;
+        }
+    }
+}
+
+@mixin linkColours {
+    a {
+        text-decoration-line: none;
+
+        &:link,
+        &:visited {
+            color: var(--link-colour);
+        }
+
+        &:active,
+        &:hover {
+            color: var(--highlighted-link-colour);
+        }
+
+        &:hover {
+            text-decoration-line: underline;
+        }
+    }
+}

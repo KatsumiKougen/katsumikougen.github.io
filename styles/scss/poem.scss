@@ -1,0 +1,41 @@
+@use "mixins" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Recursive:wght,CASL,CRSV,MONO@300..1000,1,1,0&display=swap');
+
+.poem-container {
+    margin: 1em 10em;
+    
+    @include portraitMobile {
+        margin: 0.2em;
+    }
+    
+    @include landscapeMobile {
+        margin: 0.2em 0.5em;
+    }
+    
+    table.poem {
+        table-layout: fixed;
+        width: 100%;
+        text-align: center;
+        font-size: 1.25em;
+        
+        @include portraitMobile {
+            font-size: 0.75em;
+        }
+        
+        @include landscapeMobile {
+            font-size: revert;
+        }
+        
+        td.vi {
+            font-weight: bold;
+        }
+    }
+}
+
+.recursive-casual {
+    font-family: "Recursive", sans-serif;
+    font-weight: 500;
+    font-variation-settings: "CASL" 1, "CRSV" 1, "MONO" 0;
+    font-feature-settings: "ss03", "ss04", "ss05", "ss06", "liga";
+}
